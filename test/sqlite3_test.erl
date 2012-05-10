@@ -137,6 +137,7 @@ parametrized() ->
         [{columns, ["id", "name"]}, 
          {rows, [{1, <<"john">>}, {2, <<"joe">>}, {3, <<"jack">>}, {4, <<"james">>}]}], 
         sqlite3:read_all(ct, user1)),
+    ?assertEqual([1,2,3,4], sqlite3:select_column(ct, "SELECT id FROM user1")),
     sqlite3:drop_table(ct, user1),
     sqlite3:create_table(ct, user1, [{i, integer}, {d, double}, {b, blob}]),
     sqlite3:sql_exec(ct, "INSERT INTO user1 (i, d, b) VALUES (?, ?, ?)", 

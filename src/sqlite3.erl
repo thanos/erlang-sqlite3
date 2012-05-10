@@ -39,6 +39,7 @@
 -export([drop_table/1, drop_table/2, drop_table_timeout/3]).
 -export([vacuum/0, vacuum/1, vacuum_timeout/2]).
 
+-export([select_column/2]).
 %% -export([create_function/3]).
 
 -export([value_to_sql/1, value_to_sql_unsafe/1]).
@@ -230,6 +231,20 @@ sql_exec_script(Db, SQL) ->
 -spec sql_exec_script_timeout(atom(), iodata(), timeout()) -> [sql_result()].
 sql_exec_script_timeout(Db, SQL, Timeout) ->
     gen_server:call(Db, {sql_exec_script, SQL}, Timeout).
+
+
+%%--------------------------------------------------------------------
+%% @doc
+%%   Executes SELECT Sql and returns first row as a list of values
+%%
+%%   The return value is the list of values in first row of return value
+%% @end
+%%--------------------------------------------------------------------
+-spec select_column(atom(), iodata()) -> [sql_value()].
+select_column(Db, SQL) ->
+    [{columns, [_]},{rows, Rows}] = sql_exec(Db, SQL),
+    [element(1, Row) || Row <- Rows].
+
 
 -spec prepare(atom(), iodata()) -> {ok, reference()} | sqlite_error().
 prepare(Db, SQL) ->
