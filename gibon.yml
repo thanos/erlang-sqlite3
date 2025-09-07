@@ -1,0 +1,3 @@
+dependencies: ./rebar get-deps
+unit: make test
+build: make compile
